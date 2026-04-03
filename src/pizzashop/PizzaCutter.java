@@ -18,9 +18,45 @@ package pizzashop;
  */
 public class PizzaCutter 
 {
-    public int numSlices = 0;// how many pieces to cut the pizza into
-    public PizzaCutter()
+    // SINGLETON: holds the single instance
+    private static PizzaCutter instance = null;
+
+    // OCP FIX: was public — now private with getter/setter
+    private int numSlices = 0;
+
+    // SINGLETON: private constructor — no outside class can call new PizzaCutter()
+    private PizzaCutter()
     {
-        //intentionally left blank
+        // intentionally left blank
+    }
+
+    /**
+     * SINGLETON: Only way to obtain the PizzaCutter instance.
+     * @return the single PizzaCutter instance
+     */
+    public static PizzaCutter getInstance()
+    {
+        if (instance == null)
+        {
+            instance = new PizzaCutter();
+        }
+        return instance;
+    }
+
+    public int getNumSlices()
+    {
+        return numSlices;
+    }
+
+    public void setNumSlices(int numSlices)
+    {
+        if (numSlices > 0)
+        {
+            this.numSlices = numSlices;
+        }
+        else
+        {
+            System.out.println("Invalid number of slices. Must be greater than 0.");
+        }
     }
 }

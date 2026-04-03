@@ -15,11 +15,11 @@ import java.util.Scanner;
  * Freeman, E.Freeman, E., Sierra, K., & Bates, B. (2004). Head First Design patterns. Sebastopol, CA: O'Reilly.
  * @author dancye, 2019
  */
-public class PizzaShop {
+public class PizzaShop 
+{
+    // SINGLETON: guaranteed to be the one and only PizzaCutter
+    public static PizzaCutter pizzaCutter = PizzaCutter.getInstance();
 
-   public static PizzaCutter pizzaCutter = new PizzaCutter();//we only ever want one 
-   // of these. The pizza shop takes consistency very seriously
-   //and all pizzas must be cut by the same cutter.
     public static void main(String[] args) 
     {
         Scanner sc = new Scanner(System.in);
@@ -27,21 +27,25 @@ public class PizzaShop {
         System.out.println("What kind of pizza do you want?");
         System.out.println("Please enter exactly cheese or pepperoni");
         String type = sc.nextLine();
-        PizzaFactory pf = new PizzaFactory();
+
+        // DIP FIX: depend on IPizzaFactory abstraction, not concrete PizzaFactory
+        InterfacePizzaFactory pf = new PizzaFactory();
         Pizza pizza = pf.createPizza(type);
-        System.out.println("how many slices would you like?");
+
+        System.out.println("How many slices would you like?");
         int numSlices = sc.nextInt();
-        pizzaCutter.numSlices = numSlices;
-        if (pizza!=null)
+
+        // ENCAPSULATION: use setter, not direct field access
+        pizzaCutter.setNumSlices(numSlices);
+
+        if (pizza != null)
         {
-            System.out.println("Great job, here is your pizza in " + numSlices + " slices");
-            
+            System.out.println("Great job, here is your pizza in "
+                + pizzaCutter.getNumSlices() + " slices");
         }
         else
         {
             System.out.println("Enter a valid pizza type so we can cut it next time!");
         }
-        
-    }//end main
-    
+    } // end main
 }

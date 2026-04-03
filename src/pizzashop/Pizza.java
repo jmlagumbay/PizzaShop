@@ -13,21 +13,36 @@ import java.util.ArrayList;
  */
 public class Pizza 
 {
-    public int bakeTemp = 100;//temp to bake at
-    private ArrayList<String> ingredients = new ArrayList();
-    public void bake(int temp)
-    {
-        bakeTemp = temp;
-        //do some baking here, code not implemented yet
-        //not necessary for the review
-    }
+    // OCP FIX: was public — now private with getter/setter
+    private int bakeTemp = 100;
+
+    private ArrayList<String> ingredients = new ArrayList<>();
+
     /**
-     *  A method to add toppings to the ingredients
-     * list
-     * @param topping 
+     * Adds a topping to the pizza's ingredient list.
+     * @param topping the topping to add
      */
     public void addTopping(String topping)
     {
         ingredients.add(topping);
     }
+
+    public int getBakeTemp()
+    {
+        return bakeTemp;
+    }
+
+    public void setBakeTemp(int temp)
+    {
+        if (temp > 0)
+        {
+            this.bakeTemp = temp;
+        }
+        else
+        {
+            System.out.println("Invalid temperature. Must be greater than 0.");
+        }
+    }
+
+    // NOTE: bake() intentionally removed — see PizzaBaker (SRP fix)
 }

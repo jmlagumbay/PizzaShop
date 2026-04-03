@@ -13,23 +13,24 @@ package pizzashop;
  * Freeman, E.Freeman, E., Sierra, K., & Bates, B. (2004). Head First Design patterns. Sebastopol, CA: O'Reilly.
  * @author dancye
  */
-class PizzaFactory 
+public class PizzaFactory implements InterfacePizzaFactory
 {
     /**
-     * returns a concrete pizza object
-     * @param type the type of pizza to return
-     * @return 
+     * Returns a concrete pizza object based on type.
+     * @param type the type of pizza ("cheese" or "pepperoni")
+     * @return the Pizza object, or null if unrecognized
      */
+    @Override
     public Pizza createPizza(String type)
     {
         Pizza pizza = null;
-        if(type.equals("cheese"))
+        if (type.equals("cheese"))
         {
             pizza = new CheesePizza();
         }
         else if (type.equals("pepperoni"))
         {
-                pizza = new PepperoniPizza();
+            pizza = new PepperoniPizza();
         }
         return pizza;
     }
